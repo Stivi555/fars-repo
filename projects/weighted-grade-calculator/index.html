@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weighted Grade Calculator</title>
+<style>
+body{font:16px system-ui;max-width:640px;margin:3rem auto;padding:0 1rem;background:#f4f6fa;color:#17233a}main{background:white;padding:1.5rem;border-radius:12px}fieldset{margin:1rem 0;border:1px solid #ccc;border-radius:6px}label{display:block;margin:.5rem}input{width:7rem;padding:.4rem}button{padding:.6rem;margin:.3rem;cursor:pointer}output{display:block;font-weight:bold;margin:1rem 0}
+</style>
+</head>
+<body><main><h1>Weighted Grade Calculator</h1><p>Enter grades from 2 to 6 and positive weights. Weights are normalized automatically.</p>
+<form id="form"><div id="rows"></div><button type="button" id="add">Add assessment</button><button>Calculate</button></form><output id="result" aria-live="polite"></output>
+<details><summary>How to run</summary>Open this file in a browser. Example: grades 6 and 4 with weights 70 and 30 give 5.40.</details></main>
+<script>
+const rows=document.getElementById('rows');
+const result=document.getElementById('result');
+function addRow(){
+ const row=document.createElement('fieldset');
+ row.innerHTML='<legend>Assessment</legend><label>Grade <input class="grade" type="number" min="2" max="6" step="0.01" required></label><label>Weight <input class="weight" type="number" min="0.01" max="1000000" step="0.01" required></label><button type="button">Remove</button>';
+ row.querySelector('button').onclick=()=>{if(rows.children.length>1){row.remove();result.textContent='';}};
+ rows.appendChild(row);result.textContent='';
+}
+function weightedAverage(items){
+ if(!items.length||items.some(({grade,weight})=>!Number.isFinite(grade)||grade<2||grade>6||!Number.isFinite(weight)||weight<=0))throw new Error('Invalid grade or weight.');
+ return items.reduce((sum,x)=>sum+x.grade*x.weight,0)/items.reduce((sum,x)=>sum+x.weight,0);
+}
+document.getElementById('add').onclick=addRow;
+document.getElementById('form').addEventListener('input',()=>result.textContent='');
+document.getElementById('form').onsubmit=e=>{
+ e.preventDefault();
+ try{
+ const items=[...rows.children].map(row=>({grade:row.querySelector('.grade').valueAsNumber,weight:row.querySelector('.weight').valueAsNumber}));
+ result.textContent='Weighted grade: '+weightedAverage(items).toFixed(2);
+ }catch(error){result.textContent=error.message;}
+};
+addRow();addRow();
+</script></body></html>
