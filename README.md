@@ -10,3 +10,4 @@ Projects are AI-assisted learning examples; review, run and modify them before p
 
 - [Weighted Grade Calculator](projects/weighted-grade-calculator/) — browser-based JavaScript application.
 - [GuessNumber](projects/GuessNumber/) | A C# Windows Forms number guessing game.
+- [Inventory CLI](projects/inventory-cli/) | 2026-12-23 | Складови наличности с Python и SQLite.
